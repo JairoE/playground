@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 204, 204, 204;
+  --background-start-rgb: 30, 30, 30;
+  --background-end-rgb: 30, 30, 30;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: rgb(var(--background-start-rgb));
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* Allotment split pane styles */
+[data-allotment-pane] {
+  display: flex;
+  flex-direction: column;
+}
+
+[data-allotment-split-view-view] {
+  overflow: hidden;
+}
+
+[data-allotment-split-view-view]:first-child {
+  border-right: 1px solid #3e3e42;
+}
+
+[data-allotment-split-view-view]:last-child {
+  border-left: 1px solid #3e3e42;
+}
+
+[data-allotment-handle] {
+  background-color: #3e3e42;
+  opacity: 0.2;
+  transition: opacity 0.2s;
+}
+
+[data-allotment-handle]:hover {
+  opacity: 1;
+}
+
+[data-allotment-handle][data-allotment-handle-vertical] {
+  width: 4px;
+  cursor: col-resize;
+}
+
+[data-allotment-handle][data-allotment-handle-horizontal] {
+  height: 4px;
+  cursor: row-resize;
+}
+
+
