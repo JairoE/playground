@@ -1,0 +1,37 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Problem {
+  id          String   @id @default(cuid())
+  title       String
+  difficulty  String   // "Easy", "Medium", "Hard"
+  description String   @db.Text
+  examples    Json     // Array of {input, output, explanation}
+  testCases   Json     // Array of {input, expectedOutput, isHidden}
+  companies   String[] // Array of company names
+  createdAt   DateTime @default(now())
+  submissions Submission[]
+}
+
+model Submission {
+  id          String   @id @default(cuid())
+  problemId   String
+  problem     Problem  @relation(fields: [problemId], references: [id])
+  code        String   @db.Text
+  language    String
+  status      String   // "Accepted", "Wrong Answer", "Runtime Error"
+  runtime     Int?     // milliseconds
+  memory      Int?     // KB
+  createdAt   DateTime @default(now())
+}
+
+
