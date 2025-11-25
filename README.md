@@ -18,7 +18,7 @@ A full-stack coding interview platform built with Next.js, TypeScript, Monaco Ed
 
 - **Frontend**: Next.js 14+ (App Router), React, TypeScript, TailwindCSS
 - **Code Editor**: Monaco Editor (@monaco-editor/react)
-- **Layout**: react-split-pane for resizable panels
+- **Layout**: allotment for resizable panels
 - **Backend**: Node.js + Express API
 - **Code Execution**: Judge0 API integration
 - **Database**: PostgreSQL with Prisma ORM
@@ -51,6 +51,7 @@ NEXT_PUBLIC_BACKEND_URL=http://localhost:5000
 ```
 
 **Getting Judge0 API Key:**
+
 1. Sign up at [RapidAPI](https://rapidapi.com/)
 2. Subscribe to [Judge0 CE API](https://rapidapi.com/judge0-official/api/judge0-ce)
 3. Copy your API key to `.env`
@@ -71,16 +72,19 @@ npm run db:seed
 ### 4. Start Development Servers
 
 **Terminal 1 - Next.js Frontend:**
+
 ```bash
 npm run dev
 ```
 
 **Terminal 2 - Express Backend:**
+
 ```bash
 npm run backend
 ```
 
 The application will be available at:
+
 - Frontend: http://localhost:3000
 - Backend API: http://localhost:5000
 
@@ -149,6 +153,7 @@ The platform supports the following languages with their Judge0 language IDs:
 ## Database Schema
 
 ### Problem Model
+
 - `id`: Unique identifier
 - `title`: Problem title
 - `difficulty`: "Easy", "Medium", or "Hard"
@@ -159,6 +164,7 @@ The platform supports the following languages with their Judge0 language IDs:
 - `createdAt`: Timestamp
 
 ### Submission Model
+
 - `id`: Unique identifier
 - `problemId`: Reference to problem
 - `code`: Submitted code
@@ -202,16 +208,19 @@ options={{
 ## Troubleshooting
 
 ### Code Execution Fails
+
 - Verify your RapidAPI key is correct
 - Check that the backend server is running
 - Ensure Judge0 API subscription is active
 
 ### Database Connection Issues
+
 - Verify PostgreSQL is running
 - Check DATABASE_URL format: `postgresql://user:password@host:port/database`
 - Ensure database exists
 
 ### Split Pane Not Working
+
 - Ensure you're using a modern browser
 - Check browser console for errors
 - Verify react-split-pane is installed

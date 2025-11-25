@@ -5,8 +5,9 @@ import dynamic from 'next/dynamic'
 import CodeEditor from '@/components/CodeEditor'
 import ProblemDescription from '@/components/ProblemDescription'
 import OutputPanel from '@/components/OutputPanel'
+import 'allotment/dist/style.css'
 
-const SplitPane = dynamic(() => import('react-split-pane'), {
+const Allotment = dynamic(() => import('allotment'), {
   ssr: false,
 })
 
@@ -262,54 +263,47 @@ export default function ProblemPage({ params }: { params: Promise<{ id: string }
 
       {/* Three-panel layout */}
       <div className="flex-1 overflow-hidden">
-        <SplitPane
-          split="vertical"
-          minSize={300}
-          defaultSize={400}
-          paneStyle={{ display: 'flex' }}
-        >
+        <Allotment defaultSizes={[400, undefined]}>
           {/* Left Panel - Problem Description */}
-          <div style={{ height: '100%' }}>
+          <Allotment.Pane minSize={300}>
             <ProblemDescription
               problem={problem}
               submissions={problem.submissions || []}
             />
-          </div>
+          </Allotment.Pane>
 
-          <SplitPane
-            split="vertical"
-            minSize={400}
-            defaultSize="50%"
-            paneStyle={{ display: 'flex' }}
-          >
-            {/* Middle Panel - Code Editor */}
-            <div style={{ height: '100%' }}>
-              <CodeEditor
-                language={language}
-                onCodeChange={setCode}
-                onLanguageChange={(lang, langId) => {
-                  setLanguage(lang)
-                  setLanguageId(langId)
-                }}
-                onRun={handleRun}
-                problemId={problemId || problem.id}
-              />
-            </div>
+          {/* Right side - split into editor and output */}
+          <Allotment.Pane>
+            <Allotment vertical defaultSizes={[undefined, undefined]}>
+              {/* Middle Panel - Code Editor */}
+              <Allotment.Pane minSize={400}>
+                <CodeEditor
+                  language={language}
+                  onCodeChange={setCode}
+                  onLanguageChange={(lang, langId) => {
+                    setLanguage(lang)
+                    setLanguageId(langId)
+                  }}
+                  onRun={handleRun}
+                  problemId={problemId || problem.id}
+                />
+              </Allotment.Pane>
 
-            {/* Right Panel - Output */}
-            <div style={{ height: '100%' }}>
-              <OutputPanel
-                testCases={problem.testCases}
-                onRun={handleRun}
-                onSubmit={handleSubmit}
-                results={testResults}
-                consoleOutput={consoleOutput}
-                consoleError={consoleError}
-                isRunning={isRunning}
-              />
-            </div>
-          </SplitPane>
-        </SplitPane>
+              {/* Right Panel - Output */}
+              <Allotment.Pane minSize={400}>
+                <OutputPanel
+                  testCases={problem.testCases}
+                  onRun={handleRun}
+                  onSubmit={handleSubmit}
+                  results={testResults}
+                  consoleOutput={consoleOutput}
+                  consoleError={consoleError}
+                  isRunning={isRunning}
+                />
+              </Allotment.Pane>
+            </Allotment>
+          </Allotment.Pane>
+        </Allotment>
       </div>
     </div>
   )
